@@ -1,6 +1,8 @@
 import pytest
 
 from selenium import webdriver
+
+from constants import SAMOKAT_HOME_URL
 from pages.main_page import MainPage
 
 
@@ -10,9 +12,9 @@ def driver():
 
     try:
         browser.set_window_size(1280, 900)
-        browser.get('https://qa-scooter.education-services.ru')
-        MainPage(browser).accept_cookies()
+        main_page = MainPage(browser)
+        main_page.open(SAMOKAT_HOME_URL)
+        main_page.accept_cookies()
         yield browser
     finally:
         browser.quit()
-
